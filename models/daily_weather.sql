@@ -2,7 +2,7 @@ with DAILY_WEATHER AS (
 
     Select DATE(time) AS DAILY_WEATHER, weather, Temp, PRESSURE, HUMIDITY, CLOUDS
     from {{ source('Demo', 'weather') }}
-    limit 10
+    
 ),
 
 DAILY_WEATHER_AGG AS (
