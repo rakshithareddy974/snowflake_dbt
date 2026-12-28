@@ -6,13 +6,9 @@ with CTE AS(
     date(To_Timestamp(started_at)) AS date_started_at,
     hour(To_Timestamp(started_at)) AS hour_started_at,
 
-    case when month(To_Timestamp(started_at)) in (12,1,2)
-    then 'winter'
-    when month(To_Timestamp(started_at)) in (3,4,5)
-    then 'spring'
-    when month(To_Timestamp(started_at)) in (6,7,8)
-    then 'autumn'
-    end as station_of_year
+    {{ DAY_TYPE('started_at')}} AS DAY_TYPE,
+
+    {{ get_SEASON('started_at')}} AS STATION_OF_YEAR
 
     from {{ source('Demo', 'bike') }}
     where started_at != 'started_at'
