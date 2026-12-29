@@ -6,7 +6,7 @@ with BIKE AS(
     START_LAT AS STATION_LAT,
     START_LNG AS STATION_LNG
 
-    FROM {{ source('Demo', 'bike') }}
+    FROM {{ ref('stg_bike') }}
     where STARTED_AT != 'STARTED_AT'
 )
 
